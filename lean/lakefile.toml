@@ -1,0 +1,7 @@
+name = "qmc_c50_commuting"
+version = "0.1.0"
+defaultTargets = ["QmcC50Commuting"]
+
+[[lean_lib]]
+name = "QmcC50Commuting"
+moreLeanArgs = ["-DwarningAsError=true"]

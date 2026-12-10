@@ -1,0 +1,29 @@
+import QmcC50Commuting
+
+#print axioms QmcC50Commuting.pythagorean_oblate_3_4_5
+#print axioms QmcC50Commuting.pythagorean_frame_28_45_53
+#print axioms QmcC50Commuting.pythagorean_frame_60_91_109
+#print axioms QmcC50Commuting.oblate_beats_bbkl26
+#print axioms QmcC50Commuting.oblate_beats_almps25
+#print axioms QmcC50Commuting.oblate_beats_pcmain_d1
+#print axioms QmcC50Commuting.isotropic_beats_bbkl26_and_pcmain
+#print axioms QmcC50Commuting.trifree_breaks_five_eighths
+#print axioms QmcC50Commuting.trifree_beats_2504_11120
+#print axioms QmcC50Commuting.eTheta_antipodal_even
+#print axioms QmcC50Commuting.ePhi_antipodal_odd
+#print axioms QmcC50Commuting.eTheta_perp_ePhi
+#print axioms QmcC50Commuting.ePhi_perp_u
+#print axioms QmcC50Commuting.eTheta_perp_u
+#print axioms QmcC50Commuting.antipodal_pi4_x_eq_neg_y
+#print axioms QmcC50Commuting.antipodal_pi4_y_eq_neg_x
+#print axioms QmcC50Commuting.antipodal_pythagorean_28_45_53_exact
+#print axioms QmcC50Commuting.antipodal_pythagorean_60_91_109_exact
+#print axioms QmcC50Commuting.fixed_sign_simultaneous_induction
+#print axioms QmcC50Commuting.fixed_sign_zz_ge_base
+#print axioms QmcC50Commuting.fixed_sign_yy_nonneg
+#print axioms QmcC50Commuting.fixed_sign_zz_plus_yy_eq_A
+#print axioms QmcC50Commuting.fixed_sign_yy_le_one_minus_base
+#print axioms QmcC50Commuting.k4_norm_preserved
+#print axioms QmcC50Commuting.k4_edge01_exact_pauli_formulas
+#print axioms QmcC50Commuting.unequal_norm_kink_psd_witness
+#print axioms QmcC50Commuting.star_monogamy_budget_collapse
