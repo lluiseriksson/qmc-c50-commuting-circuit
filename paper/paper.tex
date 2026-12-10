@@ -55,7 +55,7 @@ Tangent Frames, and Depth-1 Commuting Pauli Circuits}
 \begin{abstract}
 We establish an unconditional polynomial-time approximation ratio strictly exceeding $0.62156$ for the general positively edge-weighted Quantum Max-Cut (QMC) problem (the anti-ferromagnetic Heisenberg spin-$\tfrac{1}{2}$ Hamiltonian, constant $C_{50}$ in Tao's optimization-problems benchmark), and an unconditional ratio strictly exceeding $0.62568 > \tfrac{5}{8}$ for all positively weighted triangle-free graphs. In contrast to the entire 2023--2026 frontier of matching-based QMC algorithms---which rely on fractional matching polytopes, odd-set rounding ($d=\tfrac{14}{15}$), or Kikuchi-graph Sum-of-Squares hierarchies ($d=1$, achieving $0.614277$ in Bakshi--Basu--Kothari--Li, May 2026)---our algorithm uses \emph{zero matching rounding}, \emph{zero odd-set polytopes}, and \emph{zero algorithm mixing}. Directly from polynomial-time Lasserre level-2 star monogamy ($\sum_{j \neq i} z_{ij} \le 1$, where $z_{ij} = \max(0, (-1-3s_{ij})/2)$), we round the SDP unit vectors via \emph{oblate} 3D Gaussian projection $\hat{u}_i = (g_{ix}, g_{iy}, \kappa g_{iz})/\|\cdot\|$, attach a right-handed $\psi$-rotated spherical tangent frame $(\hat{x}_i, \hat{y}_i, \hat{u}_i)$ with antipodal conjugation $\hat{e}_\theta(-\hat{u}) = +\hat{e}_\theta(\hat{u})$ and $\hat{e}_\phi(-\hat{u}) = -\hat{e}_\phi(\hat{u})$, and apply a single deterministic depth-1 commuting Pauli-rotation circuit $U(\vec{\theta}) = \prod_{e=(i,j)\in E} \exp(+i\theta_e (\hat{x}_i\cdot\vec{\sigma}_i)(\hat{x}_j\cdot\vec{\sigma}_j))$ with the exponential-cosine angle law $\cos(2\theta_e) = e^{-\lambda z_e}$.
 
-Four interlocking structural discoveries drive this jump: (1)~under fixed-sign angles $\theta_e \in [0,\tfrac{\pi}{4}]$, common neighbors in arbitrary cliques $K_n$ \emph{strictly increase} $\langle Z_i Z_j \rangle_U \ge C_{i\setminus j} C_{j\setminus i} \ge e^{-2\lambda(1-z_{ij})}$ while confining triangle interference to $0 \le \langle Y_i Y_j \rangle_U \le 1 - \langle Z_i Z_j \rangle_U$, and deterministic angles factorize the Gaussian expectation cleanly; (2)~the entanglement gain scales as $\sin(2\theta_e) = \sqrt{1 - e^{-2\lambda z_e}} = \Theta(\sqrt{z_e})$ right above $s_{ij} = -\tfrac{1}{3}$, creating a square-root cusp that lifts the classical matching bottleneck $s \approx -0.42$ to $0.638$; (3)~oblate projection ($\kappa = \tfrac{4}{5}$) paired with the exact Pythagorean frame $(\sin\psi,\cos\psi) = (\tfrac{28}{53}, \tfrac{45}{53})$ simultaneously amplifies even-odd tangent alignment $F_\theta^{(\kappa)} - F_\phi$ and neutralizes $\langle Y_i Y_j \rangle_U$ across $s \le -\tfrac{1}{3}$; and (4)~Mehler--Hermite positivity ($C_k \ge 0$, $\sum C_k = 1$) plus Wallis binomial expansions yield a 100\% zero-float exact-$\Q$ interval proof across the entire continuum $s \in [-1, \tfrac{1}{3}]$. We certify $\alpha \ge \tfrac{15539}{25000} = 0.62156$ (exact infimum $0.62157292\ldots$) for general weighted graphs, $\alpha_{\mathrm{iso}} \ge \tfrac{497}{800} = 0.62125$ for isotropic 3D rounding ($\kappa=1$, $(60,91,109)$), and $\alpha_{\mathrm{tf}} \ge \tfrac{7821}{12500} = 0.62568 > \tfrac{5}{8}$ for triangle-free weighted graphs. We also prove exact unequal-norm 2-qubit singlet closed forms explaining why variable radial Bloch rounding fails under a $-\tfrac{1}{2}|r_1-r_2|$ purity-mismatch kink. Every algebraic identity, all-$n$ inductive triangle-positivity law, and $2^4$-dimensional $K_4$ Pauli statevector check is formalized in pure \texttt{Init}-only Lean~4.36.0 ($27/27$ theorems, $0$~\texttt{sorryAx}, $0$~\texttt{Classical.choice}, \texttt{-DwarningAsError=true}) alongside an AST-audited zero-float exact-$\Q$ Python suite ($7/7$ tests, $3{,}488$ exact rational subintervals).
+Four structural mechanisms drive this improvement: (1)~under fixed-sign angles $\theta_e \in [0,\tfrac{\pi}{4}]$, common neighbors in arbitrary cliques $K_n$ \emph{strictly increase} $\langle Z_i Z_j \rangle_U \ge C_{i\setminus j} C_{j\setminus i} \ge e^{-2\lambda(1-z_{ij})}$ while confining triangle interference to $0 \le \langle Y_i Y_j \rangle_U \le 1 - \langle Z_i Z_j \rangle_U$, and deterministic angles factorize the Gaussian expectation cleanly; (2)~the entanglement gain scales as $\sin(2\theta_e) = \sqrt{1 - e^{-2\lambda z_e}} = \Theta(\sqrt{z_e})$ right above $s_{ij} = -\tfrac{1}{3}$, creating a square-root cusp that lifts the classical matching bottleneck $s \approx -0.42$ to $0.638$; (3)~oblate projection ($\kappa = \tfrac{4}{5}$) paired with the exact Pythagorean frame $(\sin\psi,\cos\psi) = (\tfrac{28}{53}, \tfrac{45}{53})$ simultaneously amplifies even-odd tangent alignment $F_\theta^{(\kappa)} - F_\phi$ and neutralizes $\langle Y_i Y_j \rangle_U$ across $s \le -\tfrac{1}{3}$; and (4)~Mehler--Hermite positivity ($C_k \ge 0$, $\sum C_k = 1$) plus Wallis binomial expansions yield a 100\% zero-float exact-$\Q$ interval proof across the entire continuum $s \in [-1, \tfrac{1}{3}]$. We certify $\alpha \ge \tfrac{15539}{25000} = 0.62156$ (infimum of our edgewise lower-bound curve $R_{\mathrm{lb}}$: $0.62157292\ldots$) for general weighted graphs, $\alpha_{\mathrm{iso}} \ge \tfrac{497}{800} = 0.62125$ for isotropic 3D rounding ($\kappa=1$, $(60,91,109)$), and $\alpha_{\mathrm{tf}} \ge \tfrac{7821}{12500} = 0.62568 > \tfrac{5}{8}$ for triangle-free weighted graphs. We also prove exact unequal-norm 2-qubit singlet closed forms explaining why variable radial Bloch rounding fails under a $-\tfrac{1}{2}|r_1-r_2|$ purity-mismatch kink. Every algebraic identity, all-$n$ inductive triangle-positivity law, and $2^4$-dimensional $K_4$ Pauli statevector check is formalized in pure \texttt{Init}-only Lean~4.36.0 ($27/27$ theorems, $0$~\texttt{sorryAx}, $0$~\texttt{Classical.choice}, \texttt{-DwarningAsError=true}) alongside an AST-audited zero-float exact-$\Q$ Python suite ($7/7$ tests, $3{,}488$ exact rational subintervals).
 \end{abstract}
 
 \section{Introduction and Main Results}
@@ -84,7 +84,7 @@ where $s_{ij} = v_i \cdot v_j \in [-1,1]$ is the normalized edge correlation and
 
 \subsection{Main Theorems}
 
-We shatter this plateau by returning to Anshu--Gosset--Moretz's depth-$1$ commuting circuit paradigm---but upgrading it with three new geometric and algebraic mechanisms: (i)~\emph{oblate 3D Gaussian rounding} into $S^2$, (ii)~\emph{antipodally-conjugate Pythagorean spherical tangent frames}, and (iii)~the \emph{fixed-sign exponential-cosine angle law} $\cos(2\theta_e) = e^{-\lambda z_e}$. Crucially, our algorithm operates \emph{directly} on the standard polynomial-time Lasserre level-2 SDP without ever solving a matching problem, rounding an odd-set polytope, or invoking a higher-degree Kikuchi hierarchy.
+We surpass this plateau by returning to Anshu--Gosset--Moretz's depth-$1$ commuting circuit paradigm---upgrading it with three geometric and algebraic mechanisms: (i)~\emph{oblate 3D Gaussian rounding} into $S^2$, (ii)~\emph{antipodally-conjugate Pythagorean spherical tangent frames}, and (iii)~the \emph{fixed-sign exponential-cosine angle law} $\cos(2\theta_e) = e^{-\lambda z_e}$. Crucially, our algorithm operates \emph{directly} on the standard polynomial-time Lasserre level-2 SDP without ever solving a matching problem, rounding an odd-set polytope, or invoking a higher-degree Kikuchi hierarchy.
 
 \begin{theorem}[Unconditional $0.62156$-Approximation for General Weighted QMC Without Matchings]
 \label{thm:main-general}
@@ -99,11 +99,11 @@ such that for every edge $e=(i,j)\in E$ with SDP correlation $s_e \in [-1, 1]$,
   \E\big[\bra{\Psi} h_e \ket{\Psi}\big] \;\ge\; \frac{15539}{25000} \cdot \frac{1 - 3 s_e}{2}
   \;=\; 0.62156 \cdot \frac{1 - 3 s_e}{2},
 \end{equation}
-and consequently $\E[\bra{\Psi} H_G \ket{\Psi}] \ge 0.62156\,\SDP_2(G) \ge 0.62156\,\OPT(G)$ (exact analytical infimum $0.62157292\ldots$). Moreover, for isotropic 3D Gaussian rounding ($\kappa = 1$, Pythagorean frame $(\sin\psi,\cos\psi) = (\tfrac{60}{109}, \tfrac{91}{109})$, $\lambda = \tfrac{2}{25}$), the same algorithm achieves
+and consequently $\E[\bra{\Psi} H_G \ket{\Psi}] \ge 0.62156\,\SDP_2(G) \ge 0.62156\,\OPT(G)$ (where our edgewise lower-bound curve $R_{\mathrm{lb}}(s)$ has infimum $0.62157292\ldots$, providing a lower bound on the algorithm's true worst-case ratio). Moreover, for isotropic 3D Gaussian rounding ($\kappa = 1$, Pythagorean frame $(\sin\psi,\cos\psi) = (\tfrac{60}{109}, \tfrac{91}{109})$, $\lambda = \tfrac{2}{25}$), the same algorithm achieves
 \begin{equation}
   \E\big[\bra{\Psi} H_G \ket{\Psi}\big] \;\ge\; \frac{497}{800}\,\SDP_2(G) \;=\; 0.62125\,\SDP_2(G)
 \end{equation}
-(exact infimum $0.62126480\ldots$). For any realization, the exact energy $\bra{\Psi} H_G \ket{\Psi}$ is classically computable in $O(n|E|)$ time via Theorem~\ref{thm:pauli-law}, yielding an explicit circuit achieving $(0.62156 - \varepsilon)\OPT(G)$ with high probability in polynomial time.
+(infimum of $R_{\mathrm{lb}}$: $0.62126480\ldots$). For any realization, the exact energy $\bra{\Psi} H_G \ket{\Psi}$ is classically computable in $O(n|E|)$ time via Theorem~\ref{thm:pauli-law}, yielding an explicit circuit achieving $(0.62156 - \varepsilon)\OPT(G)$ with high probability in polynomial time.
 \end{theorem}
 
 \begin{theorem}[Triangle-Free Weighted QMC Surpasses the $\tfrac{5}{8}$ Barrier]
@@ -113,7 +113,7 @@ For every positively edge-weighted triangle-free graph $G = (V, E, w)$, the tria
   \E\big[\bra{\Psi} H_G \ket{\Psi}\big] \;\ge\; \frac{7821}{12500}\,\SDP_2(G)
   \;=\; 0.62568\,\SDP_2(G) \;>\; \frac{5}{8}\,\OPT(G)
 \end{equation}
-(exact analytical infimum $0.62570072\ldots$), improving the prior triangle-free record $0.61383$~\cite{APS25a} by $+0.01185$.
+(infimum of $R_{\mathrm{lb}}$: $0.62570072\ldots$), improving the prior triangle-free record $0.61383$~\cite{APS25a} by $+0.01185$.
 \end{theorem}
 
 \begin{table}[t]
@@ -337,7 +337,28 @@ Parts~(a) and~(b) follow directly from~\eqref{eq:spherical-basis}--\eqref{eq:rot
 \[
   \E[V(g_1)\cdot V(g_2)] \;=\; \sum_{k=0}^{\infty} \left(\sum_{|\alpha|=k} \|\hat{V}_\alpha\|_2^2\right) s^k,
 \]
-so every Taylor coefficient $c_k = \sum_{|\alpha|=k} \|\hat{V}_\alpha\|_2^2 \ge 0$, parity forces odd/even vanishing, and Parseval's identity gives $\sum_{k=0}^\infty c_k = \E[\|V(g)\|_2^2] = 1$ since $\|\hat{u}\| = \|\hat{e}_\theta\| = \|\hat{e}_\phi\| = 1$ a.s. For part~(d), passing to the orthonormal 2D Laguerre--Fourier $\otimes$ 1D Hermite basis $\phi_{p,m}(\rho,\alpha) H_{n_z}(z)/\sqrt{n_z!}$ (with total degree $k = 2p + |m| + n_z$), all vector components of $\hat{u}^{(\kappa)}$ and $\hat{e}_\theta(\hat{u}^{(\kappa)})$ are $0$-homogeneous in $R$ and carry azimuthal frequency $m=0$ (for the $z$-component) or $m=\pm 1$ (for the $(x,y)$-components). Expanding $L_p^{(m)}(\tfrac{1}{2}R^2\sin^2\theta)\mathrm{He}_{n_z}(R\cos\theta)$ into monomials $R^{2j+m+d_z}\sin^{2j+m}\theta\cos^{d_z}\theta$ integrates over $R$ into exact double factorials (up to a common factor $\sqrt{2/\pi}$ for odd $k$, which squares to $2/\pi$) and over $\theta \in [0,\tfrac{\pi}{2}]$ into $J(a,b;\eta^2)$, whose positive binomial series converges geometrically for $\eta^2 = 1 - \kappa^2 \in [0,1)$ with exact tail $\le \frac{\binom{2R}{R}(\eta^2/4)^R}{1 - \eta^2} W(a, b+2R)$.
+so every Taylor coefficient $c_k = \sum_{|\alpha|=k} \|\hat{V}_\alpha\|_2^2 \ge 0$, parity forces odd/even vanishing, and Parseval's identity gives $\sum_{k=0}^\infty c_k = \E[\|V(g)\|_2^2] = 1$ since $\|\hat{u}\| = \|\hat{e}_\theta\| = \|\hat{e}_\phi\| = 1$ a.s. For part~(d), write $g = (\rho\cos\alpha, \rho\sin\alpha, z) = (R\sin\theta\cos\alpha, R\sin\theta\sin\alpha, R\cos\theta)$ with $R \ge 0$, $\theta \in [0,\pi]$, $\alpha \in [0,2\pi)$. The standard 3D Gaussian space $L^2(\R^3, \gamma_3)$ admits the orthonormal Laguerre--Fourier $\otimes$ Hermite basis
+\[
+  \Phi_{p,m,n_z}(\rho,\alpha,z)
+  \;=\; \sqrt{\frac{p!}{(p+|m|)!}}\left(\frac{\rho}{\sqrt{2}}\right)^{|m|}
+        L_p^{(|m|)}\!\left(\frac{\rho^2}{2}\right) e^{im\alpha}\,
+        \frac{\mathrm{He}_{n_z}(z)}{\sqrt{n_z!}},
+\]
+indexed by $p, n_z \in \Z_{\ge 0}$ and $m \in \Z$, where $L_p^{(a)}(u) = \sum_{j=0}^p (-1)^j \binom{p+a}{p-j} \frac{u^j}{j!}$ and $\mathrm{He}_{n_z}(z)$ is the probabilist's Hermite polynomial of degree $n_z$. Each $\Phi_{p,m,n_z}$ is a polynomial of exact total degree $k = 2p + |m| + n_z$, so $c_k(V) = \sum_{2p+|m|+n_z = k} \|\E[V(g)\,\overline{\Phi_{p,m,n_z}(g)}]\|_2^2$. In spherical coordinates, $\hat{u}^{(\kappa)} = D(\theta)^{-1}(\sin\theta\cos\alpha, \sin\theta\sin\alpha, \kappa\cos\theta)$ and $\hat{e}_\theta(\hat{u}^{(\kappa)}) = D(\theta)^{-1}(\kappa\cos\theta\cos\alpha, \kappa\cos\theta\sin\alpha, -\sin\theta)$, where $D(\theta) = \sqrt{1 - \eta^2 \cos^2\theta}$ ($\eta^2 = 1 - \kappa^2$). By orthogonality of $\{e^{im\alpha}\}_{m\in\Z}$ on $[0,2\pi)$, the $z$-components couple exclusively to $m=0$, while the $(x,y)$-components ($\cos\alpha = \tfrac{1}{2}(e^{i\alpha}+e^{-i\alpha})$, $\sin\alpha = \tfrac{1}{2i}(e^{i\alpha}-e^{-i\alpha})$) couple exclusively to $m = \pm 1$; the squared norms of the $x$ and $y$ projections at $m = +1$ and $m = -1$ sum with exact total azimuthal weight $2(\tfrac{1}{4}+\tfrac{1}{4}) = 1$.
+
+Moreover, both $\hat{u}^{(\kappa)}$ and $\hat{e}_\theta(\hat{u}^{(\kappa)})$ are $0$-homogeneous in $R$. For each $(p,m,n_z)$ with $m \in \{0,1\}$, expanding $L_p^{(m)}(\tfrac{1}{2}R^2\sin^2\theta)\mathrm{He}_{n_z}(R\cos\theta)$ into monomials $R^{2j+m+d_z}\sin^{2j+m}\theta\cos^{d_z}\theta$ yields products whose $R$-exponent $d = 2j + m + d_z$ has constant parity $d \equiv k \pmod{2}$. Under the Gaussian radial measure $\sqrt{\tfrac{2}{\pi}} R^2 e^{-R^2/2}\,dR$ on $[0,\infty)$ (paired with the even-hemisphere angular measure $\sin\theta\,d\theta$ on $[0,\tfrac{\pi}{2}]$, which vanishes when the $\cos\theta$-parity mismatches and doubles the $[0,\tfrac{\pi}{2}]$ integral when it matches), each radial integral evaluates exactly to
+\[
+  I_R(d) \;:=\; \int_0^{\infty} \sqrt{\frac{2}{\pi}}\, R^{2+d} e^{-R^2/2}\,dR
+  \;=\; \begin{cases}
+    (d+1)!! & \text{($d$ even)}, \\
+    \sqrt{\tfrac{2}{\pi}}\, 2^{(d+1)/2}\, \big(\tfrac{d+1}{2}\big)! & \text{($d$ odd)}.
+  \end{cases}
+\]
+Because $d \equiv k \pmod{2}$ across every monomial of a fixed basis element, the factor $\sqrt{2/\pi}$ (for odd $k$) factors outside the sum and squares cleanly to $2/\pi$ in $|\E[\cdot]|^2$, while the basis normalization squares to the exact rational $(2^m (p+1)^m n_z!)^{-1}$. Over $\theta \in [0,\tfrac{\pi}{2}]$, the remaining angular integral is $J(a,b;\eta^2) = \int_0^{\pi/2} \sin^a\theta\cos^b\theta\, (1 - \eta^2\cos^2\theta)^{-1/2}\,d\theta$. Expanding $(1 - \eta^2\cos^2\theta)^{-1/2} = \sum_{r=0}^{\infty} w_r \eta^{2r} \cos^{2r}\theta$ with $w_r = \binom{2r}{r} 4^{-r} > 0$, every term is non-negative and integrates to $W(a, b+2r) = \int_0^{\pi/2}\sin^a\theta\cos^{b+2r}\theta\,d\theta$, which equals $\frac{(a-1)!!(b+2r-1)!!}{2(a+b+2r)!!}\pi$ when $a, b$ are both even, $\frac{((a-1)/2)!((b+2r-1)/2)!}{2((a+b+2r)/2)!}$ when both are odd, and $\frac{(a-1)!!(b+2r-1)!!}{(a+b+2r)!!}$ when $a+b$ is odd. Since $w_{r+1} < w_r$ and $\cos^{2r}\theta \le \cos^{2R}\theta$ for all $r \ge R$, the truncation error is strictly bounded by
+\[
+  0 \;\le\; J(a,b;\eta^2) - \sum_{r=0}^{R-1} w_r \eta^{2r} W(a, b+2r)
+  \;\le\; \frac{w_R \eta^{2R}}{1 - \eta^2}\, W(a, b+2R). \qedhere
+\]
 \end{proof}
 
 \begin{remark}[Why Oblate Rounding $\kappa < 1$ Beats Isotropic Rounding $\kappa = 1$]
@@ -369,10 +390,10 @@ For every edge $e=(i,j)$ with SDP correlation $s = s_{ij} \in [-1, 1]$:
     \Big).
   \label{eq:lb-neg}
   \end{align}
-  \item \textbf{Case $s \in (0, \tfrac{1}{3})$ (Region III):} Here $z(s) = 0$, $F_0^{(\kappa)}(s) < 0$, and $\langle Z_i Z_j \rangle_U \le 1$, so the worst-case expectation satisfies
+  \item \textbf{Case $s \in (0, \tfrac{1}{3})$ (Region III):} Here $z(s) = 0$, $F_0^{(\kappa)}(s) < 0$, $\langle Z_i Z_j \rangle_U \le 1$, and both $F_\theta^{(\kappa)}(s), F_\phi(s) \ge 0$ so $-\sin^2\psi\, F_\theta^{(\kappa)}(s) - \cos^2\psi\, F_\phi(s) \le 0$. Hence the worst-case expectation satisfies
   \begin{equation}
     \E[\bra{\Psi} h_e \ket{\Psi}] \;\ge\; \frac{1}{2}\Big(
-      1 + F_0^{(\kappa)}(s) + \big(1 - e^{-2\lambda}\big)\big(-\sin^2\psi\, F_\theta^{(\kappa)}(s) - \cos^2\psi\, F_\phi(s)\big)
+      1 + F_0^{(\kappa)}(s) + \big(1 - e^{-2\lambda}\big)\cdot\min\!\big(0,\, -\sin^2\psi\, F_\theta^{(\kappa)}(s) - \cos^2\psi\, F_\phi(s)\big)
     \Big).
   \label{eq:lb-pos}
   \end{equation}
@@ -386,25 +407,60 @@ Immediate from~\eqref{eq:exact-lab-energy},~\eqref{eq:triangle-positivity},~\eqr
 
 \subsection{Monotone Exact-\texorpdfstring{$\Q$}{Q} Interval Certification Without Derivatives}
 
-Because every coefficient in~\eqref{eq:mehler-series} is non-negative, on $x = -s \in [0, 1]$ all three functions $F_0^{(\kappa)}(-x)$, $F_\theta^{(\kappa)}(-x)$, and $-F_\phi(-x)$ are \emph{strictly increasing}, as are $z(-x)$, $\sqrt{1 - e^{-2\lambda z(-x)}}$, $e^{-U(-x)}$, $e^{-2U(-x)}$, and $\SDP(-x) = \tfrac{1+3x}{2}$. Consequently, on any closed rational subinterval $[x_L, x_R] \subseteq [\tfrac{1}{3}, 1]$ (Region~I) or $[x_L, x_R] \subseteq [0, \tfrac{1}{3}]$ (Region~II), evaluating the truncated Mehler--Hermite lower bounds at $x_L$, the Parseval-tailed upper bound of $F_\theta$ at $x_R$, the alternating Taylor lower/upper bounds for $e^{-\cdot}$, the exact integer-square-root lower bound for $\sqrt{\cdot}$, and dividing by $\SDP(-x_R)$ yields a \emph{100\% rigorous rational lower bound valid simultaneously for every real $x \in [x_L, x_R]$}---requiring no derivative or Lipschitz estimates whatsoever. Region~III ($s \in [0, \tfrac{1}{3}]$) is certified identically in $s$ against $\alpha \cdot \tfrac{1-3s_L}{2}$.
+Because every coefficient in~\eqref{eq:mehler-series} is non-negative, on $x = -s \in [0, 1]$ all three functions $F_0^{(\kappa)}(-x)$, $F_\theta^{(\kappa)}(-x)$, and $-F_\phi(-x)$ are strictly increasing, while $z(-x) = \max(0, \tfrac{3x-1}{2})$ is non-decreasing and $U(-x) = \lambda(1 - z(-x))$ is non-increasing (hence maximized at the left endpoint $x_L$). Therefore, on any closed rational subinterval $[x_L, x_R] \subseteq [\tfrac{1}{3}, 1]$ (Region~I, with $z_L = \tfrac{3x_L - 1}{2}$ and $U_{\mathrm{hi}} = \lambda(1 - z_L)$), every factor in~\eqref{eq:lb-neg} is bounded rigorously from its exact monotone endpoint:
+\begin{align*}
+  F_0^{(\kappa)}(-x) &\ge F_{0,\mathrm{lo}}(x_L), &
+  e^{-2U(-x)} &\ge \big(e^{-2U_{\mathrm{hi}}}\big)_{\mathrm{lo}}, \\
+  1 - e^{-2U(-x)} &\le 1 - \big(e^{-2U_{\mathrm{hi}}}\big)_{\mathrm{lo}}, &
+  e^{-U(-x)} &\ge \big(e^{-U_{\mathrm{hi}}}\big)_{\mathrm{lo}}, \\
+  \sqrt{1 - e^{-2\lambda z(-x)}} &\ge \sqrt{1 - (e^{-2\lambda z_L})_{\mathrm{hi}}}_{\,\mathrm{lo}}, &
+  \SDP(-x) &\le \frac{1 + 3x_R}{2},
+\end{align*}
+together with the tangent-frame lower bounds
+\begin{align*}
+  \E[-\hat{y}_1\cdot\hat{y}_2] &\ge -\sin^2\psi\, F_{\theta,\mathrm{hi}}(x_R) + \cos^2\psi\, (-F_\phi)_{\mathrm{lo}}(x_L) =: y_{\mathrm{lb}}, \\
+  F_\theta^{(\kappa)}(-x) - F_\phi(-x) &\ge F_{\theta,\mathrm{lo}}(x_L) + (-F_\phi)_{\mathrm{lo}}(x_L).
+\end{align*}
+Note in particular that when $y_{\mathrm{lb}} < 0$, it multiplies the \emph{upper} bound $1 - (e^{-2U_{\mathrm{hi}}})_{\mathrm{lo}}$ evaluated at the left endpoint $x_L$ (whereas $y_{\mathrm{lb}} \ge 0$ contributes $0$ since $\langle Y_i Y_j \rangle_U \ge 0$). Denoting the resulting rational energy lower bound by $E_{\mathrm{lb}}(x_L, x_R)$, the verifier confirms $E_{\mathrm{lb}}(x_L, x_R) > 0$ on every subinterval (automatically true since $E_{\mathrm{lb}} \ge \alpha\cdot\tfrac{1+3x_R}{2} > 0$), validating division by $\SDP(-x_R) = \tfrac{1+3x_R}{2} > 0$. Region~II ($x \in [0,\tfrac{1}{3}]$, $z=0$, $U=\lambda$) uses the same left/right endpoint rules with $U_{\mathrm{hi}} = \lambda$ and zero $YX$ term; Region~III ($s \in [0,\tfrac{1}{3}]$, $z=0$) certifies $E_{\mathrm{lb}}(s_L, s_R) \ge \alpha \cdot \tfrac{1 - 3s_L}{2}$ directly using $F_0^{(\kappa)}(s) \ge -F_{0,\mathrm{hi}}(s_R)$ and $-\sin^2\psi F_{\theta,\mathrm{hi}}(s_R) - \cos^2\psi F_{\phi,\mathrm{hi}}(s_R)$. All exponentials use alternating Taylor series bounds and all square roots use exact integer-square-root brackets $r_{\mathrm{lo}}^2 \le y \le r_{\mathrm{hi}}^2$.
 
 \begin{proof}[Proof of Theorems~\ref{thm:main-general} and~\ref{thm:main-trifree}]
-Using exact rational Machin series for $\pi$ (bracket width $< 7.1 \times 10^{-37}$), truncation order $K_{\max} = 26$, and Wallis binomial order $R_{\mathrm{Wallis}} = 36$, our AST-audited zero-float verifier (\texttt{python/verify\_zero\_float.py}) recomputes all Mehler--Hermite intervals from scratch and certifies exact gap-free adaptive rational tilings of Regions~I, II, and~III summarized in Table~\ref{tab:cert-summary}. Together with Lemma~\ref{lem:edgewise-lb}(i) for $s \in [\tfrac{1}{3}, 1]$, this proves the edgewise inequality across all $s \in [-1, 1]$. Multiplying by $w_e \ge 0$ and summing over $e \in E$ proves both theorems.
+Using exact rational Machin series for $\pi$ (bracket width $< 7.1 \times 10^{-37}$), truncation order $K_{\max} = 26$, and Wallis binomial order $R_{\mathrm{Wallis}} = 36$, our AST-audited zero-float verifier (\texttt{python/verify\_zero\_float.py}) recomputes all Mehler--Hermite intervals from scratch (leading certified values tabulated in Table~\ref{tab:mehler-coeffs}) and certifies exact gap-free adaptive rational tilings of Regions~I, II, and~III summarized in Table~\ref{tab:cert-summary}. Together with Lemma~\ref{lem:edgewise-lb}(i) for $s \in [\tfrac{1}{3}, 1]$, this proves the edgewise inequality across all $s \in [-1, 1]$. Multiplying by $w_e \ge 0$ and summing over $e \in E$ proves both theorems.
 \end{proof}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Certified leading Mehler--Hermite series coefficients (8-digit truncation of exact-$\Q$ lower bounds; interval widths $< 2\times 10^{-14}$) and $K_{\max}=26$ Parseval sums for all three regimes. Note $c_1^{(0)}(1) = \tfrac{8}{3\pi}$, $c_0^{(\theta)}(1) = \tfrac{\pi^2}{16}$, and $c_1^{(\phi)} = \tfrac{\pi}{4}$.}
+\label{tab:mehler-coeffs}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Series & $k=0/1$ & $k=2/3$ & $k=4/5$ & $k=6/7$ & $k=8/9$ & $k=10/11$ & $\sum_{k \le 26} c_k$ \\
+\midrule
+$c_{\text{odd}}^{(0)}(\tfrac{4}{5})$ & $0.84673589$ & $0.08562293$ & $0.02769345$ & $0.01287213$ & $0.00718726$ & $0.00448732$ & $0.99492722$ \\
+$c_{\text{even}}^{(\theta)}(\tfrac{4}{5})$ & $0.68338219$ & $0.15914855$ & $0.05335011$ & $0.02666756$ & $0.01595834$ & $0.01060034$ & $0.97898595$ \\
+$c_{\text{odd}}^{(0)}(1)$ & $0.84882636$ & $0.08488264$ & $0.02728370$ & $0.01263134$ & $0.00703336$ & $0.00438233$ & $0.99509126$ \\
+$c_{\text{even}}^{(\theta)}(1)$ & $0.61685028$ & $0.20240400$ & $0.06460663$ & $0.03130149$ & $0.01832688$ & $0.01197791$ & $0.97820175$ \\
+$c_{\text{odd}}^{(0)}(\tfrac{7}{10})$ & $0.84377527$ & $0.08664865$ & $0.02827042$ & $0.01321447$ & $0.00740757$ & $0.00463841$ & $0.99468500$ \\
+$c_{\text{even}}^{(\theta)}(\tfrac{7}{10})$ & $0.72049557$ & $0.13559143$ & $0.04694815$ & $0.02395963$ & $0.01454925$ & $0.00977081$ & $0.97944839$ \\
+$c_{\text{odd}}^{(\phi)}$ (all $\kappa$) & $0.78539816$ & $0.09817477$ & $0.03681554$ & $0.01917476$ & $0.01174454$ & $0.00792756$ & $0.98095761$ \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{table}[t]
 \centering
 \small
 \setlength{\tabcolsep}{4pt}
-\caption{Zero-float exact-$\Q$ certification summary across the entire continuum $s \in [-1, \tfrac{1}{3}]$ ($K_{\max}=26$, $R_{\mathrm{Wallis}}=36$, Machin $\pi$ width $7.06 \times 10^{-37}$, \texttt{AST\_AUDIT} = $(0,0,0)$).}
+\caption{Zero-float exact-$\Q$ certification summary across the entire continuum $s \in [-1, \tfrac{1}{3}]$ ($K_{\max}=26$, $R_{\mathrm{Wallis}}=36$, Machin $\pi$ width $7.06 \times 10^{-37}$, \texttt{AST\_AUDIT} = $(0,0,0)$). ``$R_{\mathrm{lb}}$ Inf.'' denotes $\inf_s R_{\mathrm{lb}}(s)$ of the edgewise lower-bound curve.}
 \label{tab:cert-summary}
 \begin{tabular}{@{}lccccccc@{}}
 \toprule
-Regime & $\kappa$ & $(\sin\psi,\cos\psi)$ & $\lambda$ & Certified $\alpha \in \Q$ & Exact Inf. & Int. & Worst $s$ \\
+Regime & $\kappa$ & $(\sin\psi,\cos\psi)$ & $\lambda$ & Certified $\alpha \in \Q$ & $R_{\mathrm{lb}}$ Inf. & Int. (R1/R2/R3) & Worst $s$ \\
 \midrule
-General Oblate & $\tfrac{4}{5}$ & $(\tfrac{28}{53}, \tfrac{45}{53})$ & $\tfrac{79}{1000}$ & $\tfrac{15539}{25000} = 0.62156$ & $0.62157292$ & $1{,}897$ & $-0.6701$ \\
-General Isotropic & $1$ & $(\tfrac{60}{109}, \tfrac{91}{109})$ & $\tfrac{2}{25}$ & $\tfrac{497}{800} = 0.62125$ & $0.62126480$ & $1{,}302$ & $-0.6943$ \\
-Tri.-Free Oblate & $\tfrac{7}{10}$ & $(\tfrac{1}{\sqrt{2}}, \tfrac{1}{\sqrt{2}})$ & $\tfrac{31}{500}$ & $\tfrac{7821}{12500} = 0.62568$ & $0.62570072$ & $289$ & $-0.6807$ \\
+General Oblate & $\tfrac{4}{5}$ & $(\tfrac{28}{53}, \tfrac{45}{53})$ & $\tfrac{79}{1000}$ & $\tfrac{15539}{25000} = 0.62156$ & $0.62157292$ & $1882/14/1$ & $-0.6701$ \\
+General Isotropic & $1$ & $(\tfrac{60}{109}, \tfrac{91}{109})$ & $\tfrac{2}{25}$ & $\tfrac{497}{800} = 0.62125$ & $0.62126480$ & $1288/13/1$ & $-0.6943$ \\
+Tri.-Free Oblate & $\tfrac{7}{10}$ & $(\tfrac{1}{\sqrt{2}}, \tfrac{1}{\sqrt{2}})$ & $\tfrac{31}{500}$ & $\tfrac{7821}{12500} = 0.62568$ & $0.62570072$ & $274/14/1$ & $-0.6807$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -448,7 +504,7 @@ Part~(b) follows identically by rotating $\hat{u}_2 = -\hat{e}_z$ since $\rho_1 
   \label{fig:kink-scaling}
 \end{figure}
 
-The sharp first-order V-kink $-\tfrac{1}{2}|r_1-r_2|$ in~\eqref{eq:unequal-antiparallel} (Figure~\ref{fig:kink-scaling}(a)) explains why variable radial profiles $r(\|g_i\|)$ strictly degrade matching-based rounding: whenever $r(\|g_i\|) \neq r(\|g_j\|)$, the linear purity-mismatch penalty overwhelms the quadratic product-state benefit. Furthermore, solving the exact minimax LP over the entire convex hull of equal-norm matching algorithms $\{\mathcal{A}(c) : c \in [0,1]\}$ shows that the two-point mixture ($c=0$ and $c \approx 0.95234$) is already globally optimal at $0.61480991$ ($d=1$) and $0.61185128$ ($d=\tfrac{14}{15}$). By contrast, our depth-$1$ commuting circuit replaces the linear $O(z_e)$ matching gain with $\sin(2\theta_e) = \sqrt{1 - e^{-2\lambda z_e}} = \Theta(\sqrt{z_e})$ (Figure~\ref{fig:kink-scaling}(b)), generating roughly $2.6\times$ more entanglement gain at $s = -0.42$ while requiring zero matching rounding.
+The sharp first-order V-kink $-\tfrac{1}{2}|r_1-r_2|$ in~\eqref{eq:unequal-antiparallel} (Figure~\ref{fig:kink-scaling}(a)) explains why variable radial profiles $r(\|g_i\|)$ strictly degrade matching-based rounding: whenever $r(\|g_i\|) \neq r(\|g_j\|)$, the linear purity-mismatch penalty overwhelms the quadratic product-state benefit. Numerically, discretizing the exact 1D Gaussian angular density $p_s(t)$ via $80$-node mapped Gauss--Legendre quadrature and solving the minimax linear program over $202$ equal-norm matching radii $c \in [0,1]$ indicates that a two-point mixture ($c=0$ and $c \approx 0.95234$) already saturates the equal-norm matching convex hull at $\approx 0.61481$ ($d=1$) and $\approx 0.61185$ ($d=\tfrac{14}{15}$). By contrast, our depth-$1$ commuting circuit replaces the linear $O(z_e)$ matching gain with $\sin(2\theta_e) = \sqrt{1 - e^{-2\lambda z_e}} = \Theta(\sqrt{z_e})$ (Figure~\ref{fig:kink-scaling}(b)), generating roughly $2.6\times$ more entanglement gain at $s = -0.42$ while requiring zero matching rounding.
 
 \section{Formal Verification in Lean~4.36.0 and Zero-Float Audit}
 \label{sec:verification}
